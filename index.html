@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쉘랑 — 21세기 모던 선비의 방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #1A1710;
+    --ink2:   #242018;
+    --ink3:   #2E2A22;
+    --border: #3A3630;
+    --blue:   #38a0ce;
+    --blue2:  #1e7aa8;
+    --blue3:  #a8d8ee;
+    --white:  #FFFFFF;
+    --light:  #9B9B8A;
+    --cream:  #F0EBE1;
+    --cream2: #DDD8CF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+    background: rgba(26,23,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--light);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 56px;
+  }
+  .hero-bg-lines {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-bg-lines::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--blue);
+  }
+  .hero-bg-lines::after {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--blue);
+  }
+  .hero-inner {
+    text-align: center;
+    padding: 0 48px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-label {
+    font-size: 11px; letter-spacing: 5px;
+    color: var(--blue); text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    color: var(--blue);
+    font-style: normal;
+  }
+  .hero-sub {
+    font-size: 15px; color: var(--light);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+  }
+  .hero-items {
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--light);
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all .3s;
+    cursor: pointer;
+  }
+  .hero-tag:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ── SECTION HEADER ── */
+  .sec-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: -16px;
+  }
+  .sec-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .sec-sub {
+    font-size: 13px; color: var(--blue);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 56px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--blue);
+    margin: 20px 0 56px;
+  }
+
+  /* ── 기획 의도 ── */
+  #intent { background: var(--ink2); }
+  .intent-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .intent-card {
+    background: var(--ink3);
+    padding: 40px 32px;
+    border-top: 3px solid transparent;
+    transition: border-color .3s;
+  }
+  .intent-card:hover { border-color: var(--blue); }
+  .intent-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: var(--blue); opacity: .4;
+    margin-bottom: 16px;
+  }
+  .intent-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px; font-weight: 400;
+    margin-bottom: 14px;
+  }
+  .intent-card p { font-size: 13.5px; color: var(--light); line-height: 1.8; }
+
+  /* ── 페르소나 ── */
+  #persona {}
+  .persona-box {
+    background: var(--ink2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    padding: 48px;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 48px;
+    align-items: start;
+  }
+  .persona-profile h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px; font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .persona-profile .age {
+    font-size: 13px; color: var(--blue); letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .persona-profile .job {
+    font-size: 13px; color: var(--light); line-height: 1.9;
+  }
+  .persona-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .ptag {
+    font-size: 11px; letter-spacing: 1px;
+    padding: 5px 12px;
+    background: var(--ink3);
+    border: 1px solid var(--border);
+    color: var(--light);
+    border-radius: 2px;
+  }
+  .persona-detail h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 12px; margin-top: 28px;
+  }
+  .persona-detail h4:first-child { margin-top: 0; }
+  .persona-detail p { font-size: 13.5px; color: var(--light); line-height: 1.8; }
+  .pain-list { list-style: none; }
+  .pain-list li {
+    font-size: 13.5px; color: var(--light); line-height: 1.7;
+    padding-left: 16px; position: relative;
+  }
+  .pain-list li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--blue); font-size: 10px; top: 4px;
+  }
+
+  /* ── 타깃 ── */
+  #target { background: var(--ink2); }
+  .target-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+  }
+  .target-card {
+    background: var(--ink3);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s;
+  }
+  .target-card:hover { transform: translateY(-3px); }
+  .target-badge {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .badge-main { background: var(--blue); color: var(--white); }
+  .badge-sub  { background: var(--ink); border: 1px solid var(--blue); color: var(--blue); }
+  .badge-new  { background: transparent; border: 1px solid var(--light); color: var(--light); }
+  .target-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px; font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .target-keywords {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .kw {
+    font-size: 11px; color: var(--blue3);
+    padding: 3px 8px;
+    background: rgba(56,160,206,.1);
+    border-radius: 2px;
+  }
+  .target-card p { font-size: 13px; color: var(--light); line-height: 1.8; }
+  .target-products {
+    margin-top: 18px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--light);
+  }
+  .target-products span { color: var(--blue); }
+
+  /* ── 모티브 ── */
+  #motive {}
+  .motive-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .motive-card {
+    background: var(--ink2);
+    padding: 32px 24px;
+    border-bottom: 3px solid transparent;
+    transition: border-color .3s, background .3s;
+  }
+  .motive-card:hover { background: var(--ink3); border-color: var(--blue); }
+  .motive-icon {
+    font-size: 28px; margin-bottom: 16px;
+  }
+  .motive-card h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px; font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .motive-card .era {
+    font-size: 11px; color: var(--blue); letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .motive-card p { font-size: 12.5px; color: var(--light); line-height: 1.8; }
+  .motive-apply {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--blue3);
+  }
+
+  /* ── 제품 라인업 ── */
+  #lineup { background: var(--ink2); }
+  .lineup-tabs {
+    display: flex; gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    overflow-x: auto;
+  }
+  .ltab {
+    padding: 14px 28px;
+    font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--light);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .3s;
+    white-space: nowrap;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'Noto Sans KR', sans-serif;
+  }
+  .ltab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .ltab:hover { color: var(--white); }
+  .lineup-panel { display: none; }
+  .lineup-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .product-info {
+    background: var(--ink3); padding: 48px 40px;
+  }
+  .product-name-kr {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px; font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .product-name-en {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 28px;
+  }
+  .product-row {
+    display: flex; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .product-row:last-child { border-bottom: none; }
+  .product-row .label {
+    min-width: 80px; color: var(--light);
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    padding-top: 1px;
+  }
+  .product-row .val { color: var(--white); }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    color: var(--blue);
+    margin: 28px 0 4px;
+  }
+  .product-price-note { font-size: 12px; color: var(--light); }
+  .product-story {
+    background: var(--ink2); padding: 48px 40px;
+    border-left: 2px solid var(--border);
+  }
+  .product-story h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 16px;
+  }
+  .product-story p { font-size: 13.5px; color: var(--light); line-height: 1.9; margin-bottom: 24px; }
+  .diff-list { list-style: none; }
+  .diff-list li {
+    font-size: 13px; color: var(--light); line-height: 1.7;
+    padding: 10px 0 10px 20px; position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .diff-list li:last-child { border-bottom: none; }
+  .diff-list li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--blue);
+  }
+
+  /* cost table */
+  .cost-table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+  .cost-table td { padding: 9px 0; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+  .cost-table td:last-child { text-align: right; color: var(--white); }
+  .cost-table tr:last-child td { border-bottom: none; color: var(--blue); font-size: 13.5px; }
+  .cost-table td:first-child { color: var(--light); }
+
+  /* ── 체험 프로그램 ── */
+  #experience {}
+  .exp-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    align-items: stretch;
+  }
+  .exp-main {
+    background: var(--blue);
+    padding: 56px 48px;
+  }
+  .exp-main h3 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .exp-main .eng {
+    font-size: 11px; letter-spacing: 3px;
+    color: rgba(255,255,255,.6); margin-bottom: 28px;
+  }
+  .exp-main p { font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.9; }
+  .exp-price {
+    display: inline-block;
+    background: rgba(0,0,0,.25);
+    padding: 10px 20px; border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; color: var(--white);
+    margin-top: 24px;
+  }
+  .exp-steps {
+    background: var(--ink2); padding: 56px 48px;
+  }
+  .exp-steps h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 32px;
+  }
+  .step {
+    display: flex; gap: 20px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .step-num {
+    min-width: 36px; height: 36px;
+    background: var(--ink3); border: 1px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--blue);
+    flex-shrink: 0;
+  }
+  .step-body h5 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .step-body p { font-size: 12.5px; color: var(--light); line-height: 1.7; }
+  .exp-channels {
+    margin-top: 32px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .exp-channels h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 16px;
+  }
+  .ch-list { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ch-tag {
+    font-size: 12px; padding: 6px 14px;
+    border: 1px solid var(--border); color: var(--light);
+    border-radius: 2px;
+  }
+
+  /* ── 시장성 & 전략 ── */
+  #market { background: var(--ink2); }
+  .market-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  }
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table thead td {
+    padding: 10px 14px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    background: var(--ink3);
+    border-bottom: 2px solid var(--border);
+  }
+  .compare-table thead td:last-child { color: var(--blue); }
+  .compare-table tbody tr { border-bottom: 1px solid var(--border); }
+  .compare-table tbody td {
+    padding: 14px 14px;
+    font-size: 13px; line-height: 1.6;
+  }
+  .compare-table tbody td:first-child { color: var(--light); }
+  .compare-table tbody td:last-child { color: var(--white); }
+
+  .strategy-col h4 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 17px; font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .ch-card {
+    background: var(--ink3); padding: 20px 24px;
+    margin-bottom: 2px;
+    border-left: 3px solid transparent;
+    transition: border-color .3s;
+  }
+  .ch-card:hover { border-left-color: var(--blue); }
+  .ch-card .ch-name {
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .ch-card .ch-num {
+    font-size: 11px; color: var(--blue); letter-spacing: 1px;
+  }
+  .ch-card p { font-size: 12.5px; color: var(--light); margin-top: 6px; line-height: 1.7; }
+
+  .mkt-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .mkt-item:last-child { border-bottom: none; }
+  .mkt-label {
+    min-width: 60px;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue); padding-top: 2px;
+  }
+  .mkt-item p { font-size: 13px; color: var(--light); line-height: 1.7; }
+
+  /* ── 최종 제안 ── */
+  #proposal {
+    min-height: 60vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .proposal-inner { text-align: center; }
+  .proposal-pre {
+    font-size: 14px; color: var(--light);
+    letter-spacing: 2px; margin-bottom: 20px;
+  }
+  .proposal-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 300; line-height: 1.3;
+    margin-bottom: 32px;
+  }
+  .proposal-title em { color: var(--blue); font-style: normal; }
+  .proposal-reason {
+    font-size: 16px; color: var(--light);
+    max-width: 680px; margin: 0 auto 48px;
+    line-height: 1.9;
+  }
+  .proposal-reason strong { color: var(--white); font-weight: 400; }
+  .proposal-checks {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .pcheck {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 12px; color: var(--light);
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .pcheck .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; letter-spacing: 4px;
+    color: var(--blue);
+  }
+  .footer-copy { font-size: 12px; color: var(--light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 20px; }
+    .intent-grid, .target-grid, .motive-grid,
+    .exp-layout, .market-grid,
+    .persona-box { grid-template-columns: 1fr; }
+    .lineup-panel.active { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">SHELLANG · 쉘랑</div>
+  <ul class="nav-links">
+    <li><a href="#intent">기획 의도</a></li>
+    <li><a href="#target">타깃</a></li>
+    <li><a href="#lineup">제품</a></li>
+    <li><a href="#experience">체험</a></li>
+    <li><a href="#market">전략</a></li>
+    <li><a href="#proposal">제안</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-label">OBJECT Team · 2026</div>
+    <h1 class="hero-title">
+      21세기<br>
+      <em>모던 선비의 방</em>
+    </h1>
+    <p class="hero-sub">자개로 완성하는 데스크 라이프스타일 — 5종 라인업 제안</p>
+    <div class="hero-items">
+      <div class="hero-tag" onclick="goToProduct(0)">키캡</div>
+      <div class="hero-tag" onclick="goToProduct(1)">티슈케이스</div>
+      <div class="hero-tag" onclick="goToProduct(2)">멀티탭 정리함</div>
+      <div class="hero-tag" onclick="goToProduct(3)">무선충전기</div>
+      <div class="hero-tag" onclick="goToProduct(4)">키링</div>
+    </div>
+  </div>
+</section>
+
+<!-- 기획 의도 -->
+<section id="intent">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">01</div>
+      <h2 class="sec-title">기획 의도</h2>
+      <p class="sec-sub">왜 지금, 왜 쉘랑인가</p>
+    </div>
+    <div class="intent-grid fade-in">
+      <div class="intent-card">
+        <div class="intent-num">01</div>
+        <h3>문제 인식</h3>
+        <p>전통 굿즈는 기념품에 그친다. 기능 없이 서랍 속으로 사라지는 전통 공예품의 한계. 한국의 자개는 세계 최고 수준의 공예 기술임에도 불구하고 일상에서 멀어졌다.</p>
+      </div>
+      <div class="intent-card">
+        <div class="intent-num">02</div>
+        <h3>기회 발견</h3>
+        <p>데스크테리어 시장의 폭발적 성장. 매일 손에 닿는 오브제에 전통을 녹여낼 수 있다. 재택근무 정착으로 홈오피스 공간에 대한 투자가 일상화되고 있다.</p>
+      </div>
+      <div class="intent-card">
+        <div class="intent-num">03</div>
+        <h3>쉘랑의 답</h3>
+        <p>천연 자개 가공 기술로 키캡·충전기·정리함에 고급스러움을 더해 일상 속 선비의 방을 완성. 제품 하나가 아닌 공간 전체의 분위기를 파는 브랜드.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 페르소나 -->
+<section id="persona">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">02</div>
+      <h2 class="sec-title">핵심 페르소나</h2>
+      <p class="sec-sub">21세기 모던 선비족</p>
+    </div>
+    <div class="persona-box fade-in">
+      <div class="persona-profile">
+        <h3>차도윤</h3>
+        <div class="age">32세 · 개발자</div>
+        <div class="job">
+          서울 성수동 거주<br>
+          연봉 5,000만원대<br>
+          홈오피스 세팅에 월 10만원 이상 투자<br>
+          기계식 키보드 3대 보유
+        </div>
+        <div class="persona-tags">
+          <span class="ptag">#블랙셋업</span>
+          <span class="ptag">#스몰럭셔리</span>
+          <span class="ptag">#미니멀리즘</span>
+          <span class="ptag">#데스크테리어</span>
+        </div>
+      </div>
+      <div class="persona-detail">
+        <h4>Pain Points</h4>
+        <ul class="pain-list">
+          <li>투박한 멀티탭이 공들여 꾸민 데스크 무드를 망친다</li>
+          <li>한국 문화에 자부심이 있지만 마음에 드는 전통 굿즈가 없다</li>
+          <li>퀄리티 좋은 포인트 키캡이 없어서 직접 찍어오거나 해외구매한다</li>
+        </ul>
+        <h4>구매 동인</h4>
+        <p>하이엔드 테크 기기들과 이질감 없이 어우러지는 매트 블랙과 천연 자개의 고급스러운 대비감. 자개 반짝임 숏폼을 보고 "이거다" 하는 순간 지갑이 열린다.</p>
+        <h4>구매 경로</h4>
+        <p>인스타그램 릴스 → 자사몰 → 세트 구매. 세트 구성이 완성도 있으면 한 번에 모두 구매하는 경향.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 타깃 고객 -->
+<section id="target">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">03</div>
+      <h2 class="sec-title">타깃 고객 전략</h2>
+      <p class="sec-sub">4개 세그먼트</p>
+    </div>
+    <div class="target-grid fade-in">
+      <div class="target-card">
+        <div class="target-badge badge-main">Main Target</div>
+        <h3>2030 테크 & 데스크테리어층</h3>
+        <div class="target-keywords">
+          <span class="kw">#블랙셋업</span>
+          <span class="kw">#스몰럭셔리</span>
+          <span class="kw">#미니멀리즘</span>
+        </div>
+        <p>기계식 키보드·모니터 암 등 홈오피스 장비에 투자를 아끼지 않으며 무채색 톤의 데스크 환경을 선호하는 고관여 소비자. 매트 블랙과 자개의 대비감으로 데스크 무드를 완성.</p>
+        <div class="target-products">적합 제품: <span>키캡, 멀티탭 정리함, 무선충전기, 티슈케이스(5.5만 라인)</span></div>
+      </div>
+      <div class="target-card">
+        <div class="target-badge badge-sub">Sub Target</div>
+        <h3>프리미엄 B2B & VIP 기프트</h3>
+        <div class="target-keywords">
+          <span class="kw">#외국인바이어선물</span>
+          <span class="kw">#기업웰컴키트</span>
+          <span class="kw">#오피스필수품</span>
+        </div>
+        <p>뻔한 전통 공예품에 피로감을 느끼는 기업 HR/홍보팀. 호불호 없는 오피스 필수품이면서 바이어가 본국 책상 위에 두고 쓰는 실용적 전통 선물을 원한다.</p>
+        <div class="target-products">적합 제품: <span>멀티탭 정리함, 티슈케이스(12만 라인)</span></div>
+      </div>
+      <div class="target-card">
+        <div class="target-badge badge-new">신규 유입</div>
+        <h3>K-헤리티지 입문층</h3>
+        <div class="target-keywords">
+          <span class="kw">#한국다움</span>
+          <span class="kw">#박물관굿즈</span>
+          <span class="kw">#K컬처</span>
+        </div>
+        <p>외국인 관광객, 재외교포, 한국문화에 관심 있는 20~40대. 서랍에 넣어두는 마그넷이 아닌 매일 쓰는 기능형 전통 오브제. 체험 프로그램 연계로 충동구매 유도.</p>
+        <div class="target-products">적합 제품: <span>키링, 키캡, 무선충전기 세트</span><br>채널: 박물관 숍, 인사동·성수 팝업, Etsy·무신사글로벌</div>
+      </div>
+      <div class="target-card">
+        <div class="target-badge badge-new">추가</div>
+        <h3>40대 홈오피스층</h3>
+        <div class="target-keywords">
+          <span class="kw">#홈오피스</span>
+          <span class="kw">#서재인테리어</span>
+          <span class="kw">#프리미엄실용품</span>
+        </div>
+        <p>재택근무 정착 이후 서재·작업 공간에 본격 투자하는 40대. 구매력이 높고 기능성과 심미성을 동시에 요구. 세트 구매 가능성이 가장 높은 타깃. 자개=고급스러움 인식이 직관적으로 통함.</p>
+        <div class="target-products">적합 제품: <span>멀티탭 정리함, 티슈케이스 전 가격대, 무선충전기+소반 세트</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 모티브 -->
+<section id="motive">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">모티브 & 전통 요소</h2>
+      <p class="sec-sub">유물에서 일상으로</p>
+    </div>
+    <div class="motive-grid fade-in">
+      <div class="motive-card">
+        <div class="motive-icon">🪬</div>
+        <h3>천연 자개</h3>
+        <div class="era">조선시대 전통 공예</div>
+        <p>조개껍데기를 얇게 가공해 가구·장신구에 붙이는 나전칠기 공예. 빛의 각도에 따라 무지개빛으로 변하는 특성이 현대적 미감과 만난다.</p>
+        <div class="motive-apply">→ 전 제품 표면에 쉘랑 특허 가공 기술로 적용</div>
+      </div>
+      <div class="motive-card">
+        <div class="motive-icon">🌿</div>
+        <h3>십장생 문양</h3>
+        <div class="era">조선 왕실 길상 문양</div>
+        <p>해·산·물·구름·소나무·대나무·거북·학·사슴·불로초. 장수와 번영을 상징하는 길상 문양. 복을 비는 선비의 마음을 담았다.</p>
+        <div class="motive-apply">→ 티슈케이스 메인 디자인 모티브</div>
+      </div>
+      <div class="motive-card">
+        <div class="motive-icon">🛋️</div>
+        <h3>조선 보료</h3>
+        <div class="era">조선 선비 생활 공간</div>
+        <p>안방이나 사랑방 등에 방치레로 항상 깔아두었던 전통 침구. 선비가 사용하던 목침의 실루엣을 멀티탭 정리함에, 방석을 무선충전기에 차용. 책상 위를 선비의 방으로 연결하는 시각 언어.</p>
+        <div class="motive-apply">→ 멀티탭 정리함 + 무선충전기 형태 언어</div>
+      </div>
+      <div class="motive-card">
+        <div class="motive-icon">⚔️</div>
+        <h3>사인참사검 · 각궁</h3>
+        <div class="era">국립고궁박물관 소장</div>
+        <p>부정한 기운을 물리치는 벽사의 검과, 절제와 집중으로 스스로를 단련하는 각궁. 선비의 기개와 수양의 정신을 상징한다.</p>
+        <div class="motive-apply">→ 조선 무예 키링 시리즈 원천 유물</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 제품 라인업 -->
+<section id="lineup">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">05</div>
+      <h2 class="sec-title">제품 라인업</h2>
+      <p class="sec-sub">5종 · 모던 선비 데스크 세트</p>
+    </div>
+
+    <div class="lineup-tabs fade-in">
+      <button class="ltab active" onclick="switchTab(0)">키캡</button>
+      <button class="ltab" onclick="switchTab(1)">티슈케이스</button>
+      <button class="ltab" onclick="switchTab(2)">멀티탭 정리함</button>
+      <button class="ltab" onclick="switchTab(3)">무선충전기</button>
+      <button class="ltab" onclick="switchTab(4)">키링</button>
+    </div>
+
+    <!-- 키캡 -->
+    <div class="lineup-panel active" id="panel-0">
+      <div class="product-info">
+        <div class="product-name-kr">지화자 (指畵子)</div>
+        <div class="product-name-en">손가락과 만나는 그림</div>
+        <div class="product-row"><span class="label">형태</span><span class="val">포인트 키캡 세트 (4개입)</span></div>
+        <div class="product-row"><span class="label">크기</span><span class="val">18 × 18 × 11mm</span></div>
+        <div class="product-row"><span class="label">소재</span><span class="val">투명 레진 + 천연 자개</span></div>
+        <div class="product-row"><span class="label">구성</span><span class="val">키캡 4종, 플라스틱 케이스, 완충 스펀지</span></div>
+        <div class="product-row"><span class="label">사용</span><span class="val">키보드 F1~F12 구간 또는 키캡 클리커 키링으로 활용</span></div>
+        <div class="product-price">30,000–35,000원</div>
+        <div class="product-price-note">4개 세트 기준 · 원가 약 10,000원 · 마진율 67~71%</div>
+        <table class="cost-table">
+          <tr><td>레진 소재비</td><td>2,000원</td></tr>
+          <tr><td>천연 자개 소재비</td><td>1,500원</td></tr>
+          <tr><td>케이스 + 완충 스펀지</td><td>2,000원</td></tr>
+          <tr><td>가공비 (성형·연마)</td><td>4,500원</td></tr>
+          <tr><td>예상 총원가</td><td>약 10,000원</td></tr>
+        </table>
+      </div>
+      <div class="product-story">
+        <h4>제품 스토리</h4>
+        <p>과거 선비들도 본인의 방에 스승님의 글귀, 마음속에 새긴 위인의 그림을 곁에 두며 수양의 본보기로 삼았습니다. 오늘날 현대의 선비들도 좋아하는 물건들을 자주 사용하는 도구에 장식합니다. F1~F12에 마음속 소망을 눈길이 닿는 곳에 장식해보는 건 어떨까요?</p>
+        <h4>차별점</h4>
+        <ul class="diff-list">
+          <li>포인트 키캡 시장 최초 천연 자개 적용 — 보석과 같은 빛</li>
+          <li>투명 레진으로 제작 시 키보드 불빛과 연동해 더욱 화려한 연출 가능</li>
+          <li>기존 키캡은 동일 형태에 소재·장식만 추가. 이 제품은 쉘랑 독자 형태 + 자개 가공 기술 결합</li>
+          <li>키캡 클리커에 적용해 키링으로 활용 가능한 이중 목적 제품</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 티슈케이스 -->
+    <div class="lineup-panel" id="panel-1">
+      <div class="product-info">
+        <div class="product-name-kr">선비의 십장생 자개 티슈케이스</div>
+        <div class="product-name-en">Joseon Cabinet Tissue Case</div>
+        <div class="product-row"><span class="label">형태</span><span class="val">여닫이 구조 미니 가구형 오브제</span></div>
+        <div class="product-row"><span class="label">크기</span><span class="val">240 × 125 × 90mm</span></div>
+        <div class="product-row"><span class="label">소재</span><span class="val">ABS 플라스틱 + 천연 자개</span></div>
+        <div class="product-row"><span class="label">사용</span><span class="val">전통 자개장 여닫이 구조. 세워서 사용 — 미니 가구와 같은 존재감</span></div>
+        <div class="product-price">55,000 – 120,000원</div>
+        <div class="product-price-note">자개 사용량 및 디테일에 따른 2라인 운영 · 마진율 약 62%</div>
+        <table class="cost-table">
+          <tr><td>ABS 본체 사출</td><td>8,000 – 12,000원</td></tr>
+          <tr><td>천연 자개 가공·부착</td><td>10,000 – 30,000원</td></tr>
+          <tr><td>패키지</td><td>3,000원</td></tr>
+          <tr><td>예상 총원가</td><td>21,000 – 45,000원</td></tr>
+        </table>
+      </div>
+      <div class="product-story">
+        <h4>제품 스토리</h4>
+        <p>크고 부담스럽게 느껴질 수 있는 자개장을 축소된 형태로 재해석. 일상 속에서 부담 없이 사용할 수 있으면서도 자개의 고급스러운 분위기를 유지한 소형 가구형 오브제입니다.</p>
+        <h4>가격 2라인 전략</h4>
+        <ul class="diff-list">
+          <li>55,000원 라인 → 2030 데스크테리어층 세트 구매 입문 제품</li>
+          <li>120,000원 라인 → B2B VIP 기프트, 40대 프리미엄 층 타깃</li>
+          <li>자개 사용량으로 가격이 갈리는 구조. 낮은 라인은 입문용, 높은 라인은 선물·컬렉션용으로 자연 분화</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 멀티탭 정리함 -->
+    <div class="lineup-panel" id="panel-2">
+      <div class="product-info">
+        <div class="product-name-kr">선비의 장침 멀티탭 정리함</div>
+        <div class="product-name-en">Seonbi Cable Organizer Box</div>
+        <div class="product-row"><span class="label">형태</span><span class="val">멀티탭 수납 박스 (목침·경침 실루엣)</span></div>
+        <div class="product-row"><span class="label">크기</span><span class="val">380 × 140 × 100mm (5구형 수납 가능)</span></div>
+        <div class="product-row"><span class="label">소재</span><span class="val">검정 ABS 플라스틱 + 자개 스티커·프린팅</span></div>
+        <div class="product-row"><span class="label">구성</span><span class="val">본체, 측면 케이블 홀, 후면·바닥 슬릿 타공(반개방형), 고무 발 4개</span></div>
+        <div class="product-row"><span class="label">사용</span><span class="val">멀티탭 내부 수납 후 케이블만 인출. 상판 슬롯에 스마트폰 거치 가능</span></div>
+        <div class="product-price">70,000 – 90,000원</div>
+        <div class="product-price-note">원가 약 27,000원 · 마진율 65~70%</div>
+        <table class="cost-table">
+          <tr><td>ABS 플라스틱 본체 (OEM)</td><td>18,000원</td></tr>
+          <tr><td>자개 스티커/프린팅</td><td>4,000원</td></tr>
+          <tr><td>고무 발 + 조립비</td><td>2,000원</td></tr>
+          <tr><td>패키지</td><td>3,000원</td></tr>
+          <tr><td>예상 총원가</td><td>약 27,000원</td></tr>
+        </table>
+      </div>
+      <div class="product-story">
+        <h4>제품 스토리</h4>
+        <p>시중 케이블 박스의 대부분은 흰색·회색 플라스틱으로 기능에만 충실. 이 제품은 전통 목침 실루엣 + 자개 문양을 적용해 데스크 위에 올려두는 것 자체가 인테리어가 됩니다.</p>
+        <h4>방열 구조</h4>
+        <ul class="diff-list">
+          <li>전면·상판 완전 마감 — 자개의 아름다움을 유지</li>
+          <li>후면 하단 긴 슬릿 + 바닥 이격 구조로 자연 공기 순환 (굴뚝 효과)</li>
+          <li>KC 인증 불필요 — 순수 수납 박스, 전기 부품 없음</li>
+          <li>무선충전기·티슈케이스와 소재·컬러 통일 → "모던 선비 데스크 세트" 패밀리룩</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 무선충전기 -->
+    <div class="lineup-panel" id="panel-3">
+      <div class="product-info">
+        <div class="product-name-kr">선비의 자개방석 무선충전기</div>
+        <div class="product-name-en">Jabgae Cushion Wireless Charger</div>
+        <div class="product-row"><span class="label">형태</span><span class="val">전통 방석 형태 무선 충전 패드</span></div>
+        <div class="product-row"><span class="label">크기</span><span class="val">95 × 95 × 15mm</span></div>
+        <div class="product-row"><span class="label">소재</span><span class="val">ABS + 천연 자개</span></div>
+        <div class="product-row"><span class="label">구성</span><span class="val">충전기 본품, C타입 고속충전 케이블 50cm, 설명지</span></div>
+        <div class="product-row"><span class="label">사용</span><span class="val">자개소반과 함께 사용 가능한 무선이어폰 충전용</span></div>
+        <div class="product-price">70,000원</div>
+        <div class="product-price-note">원가 약 30,500원 · 마진율 약 56% · KC인증 비용 별도</div>
+        <table class="cost-table">
+          <tr><td>무선충전 모듈 (OEM)</td><td>13,000원</td></tr>
+          <tr><td>C타입 케이블 (50cm)</td><td>1,500원</td></tr>
+          <tr><td>ABS 케이스</td><td>5,000원</td></tr>
+          <tr><td>천연 자개 가공·부착</td><td>8,000원</td></tr>
+          <tr><td>패키지 + 설명지</td><td>3,000원</td></tr>
+          <tr><td>예상 총원가</td><td>약 30,500원</td></tr>
+        </table>
+      </div>
+      <div class="product-story">
+        <h4>제품 스토리</h4>
+        <p>한국 전통 방석의 형태를 모티브로 한 무선 충전 패드. 부드러운 쿠션 형태와 자개 문양이 결합되어, 단순한 전자기기를 넘어 휴식의 오브제로 기능합니다.</p>
+        <h4>세트 전략</h4>
+        <ul class="diff-list">
+          <li>자개소반 + 방석 충전기 + 멀티탭 케이스 세트 — 소비자가 별도 스타일링 없이도 완성도 있는 공간 연출 가능</li>
+          <li>"제품"이 아닌 "분위기"를 구매하는 구조</li>
+          <li>기존 팬: 소반 → 방석 → 베개로 이어지는 연계 소비 유도</li>
+          <li>신규: 쉽게 시작할 수 있는 전통 감성 인테리어 입문 제품</li>
+          <li>주의: KC인증 비용 약 100~200만원 초기 투자 필요</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 키링 -->
+    <div class="lineup-panel" id="panel-4">
+      <div class="product-info">
+        <div class="product-name-kr">조선 무예 키링</div>
+        <div class="product-name-en">사인참사검 · 각궁 시리즈</div>
+        <div class="product-row"><span class="label">원천</span><span class="val">국립고궁박물관 소장 유물</span></div>
+        <div class="product-row"><span class="label">크기</span><span class="val">검: 30×150×5mm / 활: 40×170×5mm</span></div>
+        <div class="product-row"><span class="label">소재</span><span class="val">합성수지, 메탈, 아크릴, 자수사</span></div>
+        <div class="product-row"><span class="label">사용</span><span class="val">가방·열쇠고리 액세서리. 충동구매 및 체험 프로그램 연계</span></div>
+        <div class="product-price">20,000원대</div>
+        <div class="product-price-note">원가 약 4,500원 · 마진율 약 78% (라인업 최고)</div>
+        <table class="cost-table">
+          <tr><td>아크릴 소재 (40~50mm)</td><td>2,000원</td></tr>
+          <tr><td>메탈·합성수지 부자재</td><td>500원</td></tr>
+          <tr><td>자수사 가공</td><td>1,000원</td></tr>
+          <tr><td>패키지</td><td>1,000원</td></tr>
+          <tr><td>예상 총원가</td><td>약 4,500원</td></tr>
+        </table>
+      </div>
+      <div class="product-story">
+        <h4>제품 스토리</h4>
+        <p>사인검은 부정한 기운을 물리치는 벽사의 상징. 각궁은 절제와 집중을 통해 스스로를 단련하는 수양의 도구. 선비의 기개와 내면적 가치를 일상 오브제로 재구성했습니다.</p>
+        <h4>시리즈 확장 계획</h4>
+        <ul class="diff-list">
+          <li>무예 카테고리를 시작으로 조선의 과학·농기구·서적 등으로 확장 가능한 구조</li>
+          <li>기존 전통 굿즈: 형태 재현 중심 → 이 제품: "상징과 의미" 중심 재해석</li>
+          <li>마진율 78% — 크라우드펀딩 초기 반응 테스트에 가장 적합</li>
+          <li>체험 프로그램(캔뱃지 만들기)과 연계해 현장 즉구매 유도</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 체험 프로그램 -->
+<section id="experience">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">06</div>
+      <h2 class="sec-title">체험 프로그램</h2>
+      <p class="sec-sub">자개 스티커 캔뱃지 만들기</p>
+    </div>
+    <div class="exp-layout fade-in">
+      <div class="exp-main">
+        <h3>나만의 자개 캔뱃지</h3>
+        <div class="eng">JAGAE STICKER CAN BADGE WORKSHOP</div>
+        <p>단색의 캔뱃지 위에 쉘랑의 자개 스티커로 나만의 디자인을 꾸미고, 최종 코팅으로 완성하는 체험입니다. 간단하고 짧은 시간이 소요되어 쇼룸 방문객 누구나 즉석에서 참여할 수 있습니다.</p>
+        <div class="exp-price">체험비 20,000 – 30,000원</div>
+      </div>
+      <div class="exp-steps">
+        <h4>체험 프로세스</h4>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h5>캔뱃지 선택</h5>
+            <p>색상과 사이즈를 고른다. 단색 베이스가 자개 스티커의 빛을 극대화.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h5>자개 스티커 꾸미기</h5>
+            <p>쉘랑의 자개 스티커를 원하는 대로 배치. 각자의 개성과 취향대로 디자인.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h5>코팅 마무리</h5>
+            <p>최종 UV 코팅으로 완성. 세상에 하나뿐인 자개 캔뱃지 완성.</p>
+          </div>
+        </div>
+        <div class="exp-channels">
+          <h4>운영 채널</h4>
+          <div class="ch-list">
+            <span class="ch-tag">쇼룸 체험 신청</span>
+            <span class="ch-tag">오프라인 행사 체험 부스</span>
+            <span class="ch-tag">박물관 팝업</span>
+            <span class="ch-tag">성수·인사동 팝업</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 시장성 & 전략 -->
+<section id="market">
+  <div class="container">
+    <div class="fade-in">
+      <div class="sec-num">07</div>
+      <h2 class="sec-title">시장성 & 판매 전략</h2>
+      <p class="sec-sub">포지션 · 채널 · 마케팅</p>
+    </div>
+    <div class="market-grid fade-in">
+      <div>
+        <h4 style="font-family:'Noto Serif KR',serif; font-size:17px; font-weight:400; margin-bottom:20px;">기존 한계 vs 쉘랑 포지션</h4>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <td>기존 시장</td>
+              <td>쉘랑 포지션</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>전통 굿즈 — 기능 부재</td>
+              <td>기능형 제품에 자개 적용</td>
+            </tr>
+            <tr>
+              <td>케이블박스 — 감성 없음</td>
+              <td>고급감 + 실용성 동시 충족</td>
+            </tr>
+            <tr>
+              <td>캐릭터 굿즈 — 전통성 약함</td>
+              <td>5종 세트, 공간 단위 경험</td>
+            </tr>
+            <tr>
+              <td>자개 공예 — 크고 부담</td>
+              <td>충동구매 가격 + 시리즈 확장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="strategy-col">
+        <h4>판매 채널 전략</h4>
+        <div class="ch-card">
+          <div class="ch-name">① 자사몰 (1순위)</div>
+          <div class="ch-num">세트 패키지 판매 · 브랜드 스토리 전달</div>
+          <p>세트 구매 유도와 고객 데이터 확보에 최적. 자개 반짝임 영상 연계로 구매 전환.</p>
+        </div>
+        <div class="ch-card">
+          <div class="ch-name">② 크라우드펀딩 (런칭 전략)</div>
+          <div class="ch-num">초기 반응 테스트 · 팬덤 형성</div>
+          <p>키링부터 시작해 반응 확인. 펀딩 성공 시 B2B·오프라인 입점 협상 레버리지.</p>
+        </div>
+        <div class="ch-card">
+          <div class="ch-name">③ 오프라인 입점 (확장)</div>
+          <div class="ch-num">사립박물관 · 인사동 · 성수 팝업</div>
+          <p>체험 프로그램과 연계. K-헤리티지 입문층 충동구매 현장 전환.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--border);" class="fade-in">
+      <h4 style="font-family:'Noto Serif KR',serif; font-size:17px; font-weight:400; margin-bottom:24px;">마케팅 전략</h4>
+      <div class="mkt-item">
+        <div class="mkt-label">SNS</div>
+        <p>자개 반짝임 숏폼 → '책상 위의 보석'. 빛의 각도에 따라 변하는 자개 무지개빛을 핵심 콘텐츠로. 인스타그램·틱톡 릴스 최적화.</p>
+      </div>
+      <div class="mkt-item">
+        <div class="mkt-label">해외</div>
+        <p>Etsy · 무신사글로벌 K-헤리티지 공략. 외국인 관광객 및 해외 K-컬처 팬 타깃. 영문 제품 스토리 필수.</p>
+      </div>
+      <div class="mkt-item">
+        <div class="mkt-label">시즌</div>
+        <p>명절·연말 기업선물 · 박물관 팝업. B2B 대량 수주를 위한 선물 세트 구성. 추석·설·연말 시즌 집중 공략.</p>
+      </div>
+      <div class="mkt-item">
+        <div class="mkt-label">체험</div>
+        <p>캔뱃지 만들기 → 현장 구매 전환. SNS 인증샷 유도로 바이럴 확산. 체험 참가자의 제품 구매 전환율 극대화.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 최종 제안 -->
+<section id="proposal">
+  <div class="container">
+    <div class="proposal-inner fade-in" style="width:100%">
+      <div class="sec-num" style="text-align:center; margin-bottom:0;">08</div>
+      <div class="proposal-pre">OBJECT팀은 제안합니다</div>
+      <h2 class="proposal-title">
+        '21세기 <em>모던 선비의 방</em>'
+      </h2>
+      <p class="proposal-reason">
+        왜냐하면, <strong>제품 하나가 아닌 공간 전체의 분위기를 구매하는 경험</strong>을 제공하기 때문입니다.<br>
+        매일 손에 닿는 데스크 오브제에 자개를 입혀, 전통의 고급스러움을 일상의 언어로 번역합니다.
+      </p>
+      <div class="proposal-checks">
+        <div class="pcheck"><div class="dot"></div>브랜드 적합성</div>
+        <div class="pcheck"><div class="dot"></div>제작 가능성</div>
+        <div class="pcheck"><div class="dot"></div>선물 가치</div>
+        <div class="pcheck"><div class="dot"></div>마케팅 포인트</div>
+        <div class="pcheck"><div class="dot"></div>가격 설득력</div>
+        <div class="pcheck"><div class="dot"></div>시리즈 확장성</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">SHELLANG · 쉘랑</div>
+  <div class="footer-copy">© 2026 OBJECT Team · 전통문화 상품기획</div>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(idx) {
+    document.querySelectorAll('.ltab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    document.querySelectorAll('.lineup-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  // Hero tag → lineup with tab
+  function goToProduct(idx) {
+    switchTab(idx);
+    document.getElementById('lineup').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
